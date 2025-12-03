@@ -148,6 +148,13 @@
       letter-spacing: 0.02em;
     }
 
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
     .date-badge {
       display: flex;
       align-items: center;
@@ -180,6 +187,35 @@
       letter-spacing: 0.03em;
     }
 
+    .data-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      padding: 5px 10px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      border-radius: 999px;
+      border: 1px solid var(--border-medium);
+      background: var(--gold-dim);
+      color: var(--gold-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--amber-soft);
+      border-color: var(--gold-soft);
+    }
+
+    .btn-mini:active {
+      transform: translateY(1px);
+    }
+
     /* LAYOUT */
     .main-grid {
       display: grid;
@@ -193,6 +229,9 @@
       }
       header {
         flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-right {
         align-items: flex-start;
       }
     }
@@ -466,7 +505,7 @@
       transform: translateY(0);
     }
 
-    /* GRAPH */
+    /* HABIT GRAPH */
     .graph-section {
       margin-top: 20px;
       background: var(--card-inner);
@@ -536,6 +575,15 @@
       margin-top: 20px;
     }
 
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
     .moments-input-row {
       display: flex;
       gap: 10px;
@@ -602,20 +650,131 @@
       font-weight: 500;
     }
 
+    /* METRICS SECTION */
+    .metrics-section {
+      margin-top: 22px;
+      background: var(--card-inner);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-forest);
+      padding: 14px;
+    }
+
+    .metrics-input-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .metrics-input-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .metrics-input-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metrics-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .metrics-input {
+      padding: 7px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      outline: none;
+      font-family: var(--font-sans);
+    }
+
+    .metrics-input:focus {
+      border-color: var(--border-forest);
+    }
+
+    .metrics-note {
+      font-size: 0.7rem;
+      color: var(--text-faint);
+      margin-bottom: 8px;
+    }
+
+    .metrics-save-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .metrics-graphs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .metrics-graphs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .metrics-graphs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .metric-card {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 8px 10px;
+    }
+
+    .metric-header {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-graph-container {
+      position: relative;
+      width: 100%;
+      height: 120px;
+      background: #050706;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .metric-canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .metric-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--text-faint);
+      font-style: italic;
+    }
+
     /* JOURNAL SECTION */
     .journal-section {
       display: flex;
       flex-direction: column;
       gap: 16px;
-    }
-
-    .section-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
     }
 
     .gratitude-list {
@@ -760,9 +919,16 @@
         <h1>Forest Habit Ledger</h1>
         <p class="brand-tagline">A quiet ledger for disciplined days, gratitude, and small memories.</p>
       </div>
-      <div class="date-badge">
-        <div class="date-badge-indicator"></div>
-        <span class="date-badge-text" id="currentDate"></span>
+      <div class="header-right">
+        <div class="date-badge">
+          <div class="date-badge-indicator"></div>
+          <span class="date-badge-text" id="currentDate"></span>
+        </div>
+        <div class="data-controls">
+          <button class="btn-mini" id="exportJsonBtn">Export JSON</button>
+          <button class="btn-mini" id="importJsonBtn">Import JSON</button>
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;">
+        </div>
       </div>
     </header>
 
@@ -797,7 +963,7 @@
             <button class="btn btn-primary" id="saveDayBtn">Save Today</button>
           </div>
 
-          <!-- GRAPH -->
+          <!-- HABIT GRAPH -->
           <div class="graph-section">
             <div class="graph-header">
               <span class="graph-title">Consistency · Last 30 Days</span>
@@ -822,6 +988,52 @@
             </div>
             <div class="moments-list" id="momentsList">
               <!-- Moments rendered by JS -->
+            </div>
+          </div>
+
+          <!-- METRICS -->
+          <div class="metrics-section">
+            <div class="section-label">Body Metrics</div>
+            <p class="metrics-note">Track steps, sleep, and weight. Each graph shows the last 30 days separately.</p>
+            <div class="metrics-input-row">
+              <div class="metrics-input-block">
+                <div class="metrics-label">Steps</div>
+                <input type="number" min="0" step="100" id="stepsInput" class="metrics-input" placeholder="e.g. 8000">
+              </div>
+              <div class="metrics-input-block">
+                <div class="metrics-label">Sleep (hours)</div>
+                <input type="number" min="0" step="0.25" id="sleepInput" class="metrics-input" placeholder="e.g. 7.5">
+              </div>
+              <div class="metrics-input-block">
+                <div class="metrics-label">Weight (kg)</div>
+                <input type="number" min="0" step="0.1" id="weightInput" class="metrics-input" placeholder="e.g. 72.4">
+              </div>
+            </div>
+            <div class="metrics-save-row">
+              <button class="btn btn-primary" id="saveMetricsBtn">Save Metrics</button>
+            </div>
+            <div class="metrics-graphs">
+              <div class="metric-card">
+                <div class="metric-header">Steps</div>
+                <div class="metric-graph-container">
+                  <canvas id="stepsChart" class="metric-canvas"></canvas>
+                  <div class="metric-empty" id="stepsEmpty">No steps logged yet</div>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-header">Sleep (hours)</div>
+                <div class="metric-graph-container">
+                  <canvas id="sleepChart" class="metric-canvas"></canvas>
+                  <div class="metric-empty" id="sleepEmpty">No sleep logged yet</div>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-header">Weight (kg)</div>
+                <div class="metric-graph-container">
+                  <canvas id="weightChart" class="metric-canvas"></canvas>
+                  <div class="metric-empty" id="weightEmpty">No weight logged yet</div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -905,16 +1117,13 @@
       return `${parseInt(month)}/${parseInt(day)}`;
     }
 
-    function isToday(dateKey) {
-      return dateKey === getTodayKey();
-    }
-
     // ============ STORAGE ============
     const STORAGE_KEYS = {
       habits: 'forest_habits',
       habitLog: 'forest_habit_log',
       moments: 'forest_moments',
-      journal: 'forest_journal'
+      journal: 'forest_journal',
+      metrics: 'forest_metrics'
     };
 
     function loadFromStorage(key, defaultVal) {
@@ -955,6 +1164,9 @@
       body: ''
     });
 
+    // metrics: { dateKey: { steps: number|null, sleep: number|null, weight: number|null } }
+    let metrics = loadFromStorage(STORAGE_KEYS.metrics, {});
+
     // Track today's checks in memory
     let todayChecked = new Set();
 
@@ -965,7 +1177,9 @@
       renderHabits();
       renderMoments();
       loadJournal();
+      renderMetricsInputs();
       initChart();
+      drawAllMetricGraphs();
       bindEvents();
     }
 
@@ -988,9 +1202,6 @@
     function renderHabits() {
       const container = $('#habitsContainer');
       container.innerHTML = '';
-
-      const todayKey = getTodayKey();
-      const canEdit = true; // Can always edit today
 
       habits.forEach((habit, index) => {
         const item = document.createElement('div');
@@ -1107,7 +1318,7 @@
       }, 2000);
     }
 
-    // ============ CHART ============
+    // ============ HABIT CHART ============
     let chartCanvas, chartCtx;
 
     function initChart() {
@@ -1119,6 +1330,7 @@
       window.addEventListener('resize', () => {
         resizeChart();
         drawChart();
+        drawAllMetricGraphs();
       });
     }
 
@@ -1133,7 +1345,7 @@
       chartCanvas.style.height = rect.height + 'px';
       
       chartCtx = chartCanvas.getContext('2d');
-      chartCtx.scale(dpr, dpr);
+      chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function getChartData() {
@@ -1281,6 +1493,214 @@
       });
     }
 
+    // ============ METRICS ============
+    function renderMetricsInputs() {
+      const todayKey = getTodayKey();
+      const todayMetrics = metrics[todayKey] || {};
+
+      $('#stepsInput').value = (todayMetrics.steps ?? '') === '' ? '' : todayMetrics.steps ?? '';
+      $('#sleepInput').value = (todayMetrics.sleep ?? '') === '' ? '' : todayMetrics.sleep ?? '';
+      $('#weightInput').value = (todayMetrics.weight ?? '') === '' ? '' : todayMetrics.weight ?? '';
+    }
+
+    function handleSaveMetrics() {
+      const todayKey = getTodayKey();
+      const stepsRaw = $('#stepsInput').value.trim();
+      const sleepRaw = $('#sleepInput').value.trim();
+      const weightRaw = $('#weightInput').value.trim();
+
+      const entry = {};
+
+      if (stepsRaw !== '') {
+        const v = Number(stepsRaw);
+        if (!isNaN(v)) entry.steps = v;
+      }
+      if (sleepRaw !== '') {
+        const v = Number(sleepRaw);
+        if (!isNaN(v)) entry.sleep = v;
+      }
+      if (weightRaw !== '') {
+        const v = Number(weightRaw);
+        if (!isNaN(v)) entry.weight = v;
+      }
+
+      if (Object.keys(entry).length === 0) {
+        // if all cleared, remove this day
+        delete metrics[todayKey];
+      } else {
+        metrics[todayKey] = entry;
+      }
+
+      saveToStorage(STORAGE_KEYS.metrics, metrics);
+      drawAllMetricGraphs();
+    }
+
+    function getMetricSeries(metricKey) {
+      const series = [];
+      const today = new Date();
+
+      for (let i = 29; i >= 0; i--) {
+        const date = new Date(today);
+        date.setDate(date.getDate() - i);
+        const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+        const m = metrics[key];
+        const val = m && typeof m[metricKey] === 'number' ? m[metricKey] : 0;
+        const hasData = m && typeof m[metricKey] === 'number';
+        series.push({ date: key, value: val, hasData, dateObj: date });
+      }
+
+      return series;
+    }
+
+    function drawMetricGraph(canvasId, emptyId, metricKey, colorMain, colorArea, decimals) {
+      const canvas = document.getElementById(canvasId);
+      const empty = document.getElementById(emptyId);
+      if (!canvas || !empty) return;
+
+      const container = canvas.parentElement;
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const series = getMetricSeries(metricKey);
+      const nonZero = series.filter(s => s.hasData);
+      const hasData = nonZero.length > 0;
+
+      empty.style.display = hasData ? 'none' : 'flex';
+      if (!hasData) {
+        // Background
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, '#050706');
+        bg.addColorStop(1, '#020303');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
+
+      const padding = { top: 16, right: 8, bottom: 26, left: 34 };
+      const chartW = w - padding.left - padding.right;
+      const chartH = h - padding.top - padding.bottom;
+
+      let minVal = Math.min(...nonZero.map(s => s.value));
+      let maxVal = Math.max(...nonZero.map(s => s.value));
+
+      if (minVal === maxVal) {
+        if (minVal === 0) {
+          maxVal = 1;
+        } else {
+          minVal = 0;
+        }
+      }
+
+      const range = maxVal - minVal || 1;
+
+      // background
+      const bgGradient = ctx.createLinearGradient(0, 0, 0, h);
+      bgGradient.addColorStop(0, '#050706');
+      bgGradient.addColorStop(1, '#020303');
+      ctx.fillStyle = bgGradient;
+      ctx.fillRect(0, 0, w, h);
+
+      // grid + y labels (0, mid, max)
+      const levels = [minVal, minVal + range / 2, maxVal];
+      ctx.font = '9px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+
+      levels.forEach((level, idx) => {
+        const y = padding.top + chartH * (1 - (level - minVal) / range);
+        ctx.strokeStyle = 'rgba(120, 120, 120, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padding.left, y);
+        ctx.lineTo(w - padding.right, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const label = level.toFixed(decimals);
+        ctx.fillStyle = '#5c5043';
+        ctx.fillText(label, padding.left - 4, y);
+      });
+
+      // x labels
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      const step = chartW / (series.length - 1);
+      const labelInterval = Math.ceil(series.length / 4);
+
+      series.forEach((s, i) => {
+        if (i % labelInterval === 0 || i === series.length - 1) {
+          const x = padding.left + i * step;
+          ctx.fillStyle = '#5c5043';
+          ctx.fillText(formatDateShort(s.date), x, h - padding.bottom + 4);
+        }
+      });
+
+      const points = series.map((s, i) => {
+        const x = padding.left + i * step;
+        const y = padding.top + chartH * (1 - (s.value - minVal) / range);
+        return { x, y, hasData: s.hasData };
+      });
+
+      // area
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, padding.top + chartH);
+      points.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(points[points.length - 1].x, padding.top + chartH);
+      ctx.closePath();
+      const areaGradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartH);
+      areaGradient.addColorStop(0, colorArea);
+      areaGradient.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = areaGradient;
+      ctx.fill();
+
+      // line
+      ctx.beginPath();
+      points.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.strokeStyle = colorMain;
+      ctx.lineWidth = 1.6;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // dots
+      points.forEach(p => {
+        if (!p.hasData) return;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.07)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#d8e8d5';
+        ctx.fill();
+      });
+    }
+
+    function drawAllMetricGraphs() {
+      drawMetricGraph('stepsChart', 'stepsEmpty', 'steps', '#88c28b', 'rgba(136,194,139,0.26)', 0);
+      drawMetricGraph('sleepChart', 'sleepEmpty', 'sleep', '#6ba4d8', 'rgba(107,164,216,0.26)', 1);
+      drawMetricGraph('weightChart', 'weightEmpty', 'weight', '#e1b574', 'rgba(225,181,116,0.26)', 1);
+    }
+
     // ============ MOMENTS ============
     function renderMoments() {
       const container = $('#momentsList');
@@ -1339,7 +1759,7 @@
       saveTimeout = setTimeout(saveJournal, 500);
     }
 
-    // ============ EXPORT ============
+    // ============ PDF EXPORT ============
     async function handleExport() {
       const { jsPDF } = window.jspdf;
       const todayKey = getTodayKey();
@@ -1536,6 +1956,81 @@
       pdf.save(`journal-${todayKey}.pdf`);
     }
 
+    // ============ JSON EXPORT / IMPORT ============
+    function handleExportJson() {
+      const payload = {
+        version: 1,
+        generatedAt: new Date().toISOString(),
+        habits,
+        habitLog,
+        moments,
+        journal,
+        metrics
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `forest-ledger-${getTodayKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function handleImportJsonClick() {
+      $('#importJsonInput').click();
+    }
+
+    function handleImportJsonFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(reader.result);
+          if (!obj || typeof obj !== 'object') throw new Error('Invalid JSON');
+
+          if (Array.isArray(obj.habits)) habits = obj.habits.map(String);
+          if (obj.habitLog && typeof obj.habitLog === 'object') habitLog = obj.habitLog;
+          if (Array.isArray(obj.moments)) moments = obj.moments;
+          if (obj.journal && typeof obj.journal === 'object') {
+            journal = {
+              gratitude: Array.isArray(obj.journal.gratitude)
+                ? obj.journal.gratitude.slice(0, 3)
+                : ['', '', ''],
+              body: obj.journal.body || ''
+            };
+          }
+          if (obj.metrics && typeof obj.metrics === 'object') metrics = obj.metrics;
+
+          saveToStorage(STORAGE_KEYS.habits, habits);
+          saveToStorage(STORAGE_KEYS.habitLog, habitLog);
+          saveToStorage(STORAGE_KEYS.moments, moments);
+          saveToStorage(STORAGE_KEYS.journal, journal);
+          saveToStorage(STORAGE_KEYS.metrics, metrics);
+
+          loadTodayState();
+          renderHabits();
+          renderMoments();
+          loadJournal();
+          renderMetricsInputs();
+          drawChart();
+          drawAllMetricGraphs();
+
+          alert('Data imported successfully.');
+        } catch (err) {
+          console.error(err);
+          alert('Failed to import JSON. Please check the file.');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
     // ============ EVENT BINDINGS ============
     function bindEvents() {
       // Habit checkboxes
@@ -1578,13 +2073,21 @@
         }
       });
 
+      // Metrics
+      $('#saveMetricsBtn').addEventListener('click', handleSaveMetrics);
+
       // Journal auto-save
       ['#gratitude1', '#gratitude2', '#gratitude3', '#journalBody'].forEach(sel => {
         $(sel).addEventListener('input', debouncedSaveJournal);
       });
 
-      // Export
+      // PDF Export
       $('#exportBtn').addEventListener('click', handleExport);
+
+      // JSON export/import
+      $('#exportJsonBtn').addEventListener('click', handleExportJson);
+      $('#importJsonBtn').addEventListener('click', handleImportJsonClick);
+      $('#importJsonInput').addEventListener('change', handleImportJsonFile);
     }
 
     // ============ START ============
@@ -1592,3 +2095,4 @@
   </script>
 </body>
 </html>
+
