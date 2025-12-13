@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>Forest Habit Ledger</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
   <style>
     :root {
       --bg-deep: #030404;
@@ -16,64 +17,57 @@
       --card: #0d110e;
       --card-inner: #111612;
       --card-hover: #151a16;
-      
+
       --forest-dark: #1a2b1e;
       --forest: #2d4a35;
       --forest-light: #4a7c56;
       --forest-glow: #6b9e73;
       --moss: #3d5c3a;
       --moss-soft: rgba(61, 92, 58, 0.3);
-      
+
       --parchment: #f4ede1;
       --parchment-dim: #d4c9b8;
       --ink: #2c2418;
       --ink-faded: #5c5043;
-      
+
       --gold: #c9a227;
       --gold-soft: #b8943f;
       --gold-dim: rgba(201, 162, 39, 0.15);
       --gold-glow: rgba(201, 162, 39, 0.4);
-      
+
       --amber: #a67c3d;
       --amber-soft: rgba(166, 124, 61, 0.2);
-      
+
       --text-primary: #e8e0d4;
       --text-secondary: #b5a898;
       --text-muted: #7a6f62;
       --text-faint: #4d453b;
-      
+
       --danger: #8b4a4a;
       --danger-soft: rgba(139, 74, 74, 0.2);
-      
+
       --border-subtle: rgba(166, 124, 61, 0.12);
       --border-medium: rgba(166, 124, 61, 0.25);
       --border-forest: rgba(74, 124, 86, 0.3);
-      
+
       --shadow-deep: 0 24px 80px rgba(0, 0, 0, 0.8);
       --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.6);
       --shadow-glow-gold: 0 0 20px rgba(201, 162, 39, 0.15);
       --shadow-glow-forest: 0 0 24px rgba(74, 124, 86, 0.2);
-      
+
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 18px;
       --radius-xl: 24px;
       --radius-pill: 999px;
-      
+
       --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scrollbar-width: thin;
-      scrollbar-color: var(--amber-soft) transparent;
-    }
+    html { scrollbar-width: thin; scrollbar-color: var(--amber-soft) transparent; }
 
     body {
       min-height: 100vh;
@@ -126,11 +120,7 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .brand { display: flex; flex-direction: column; gap: 6px; }
 
     .brand h1 {
       font-family: var(--font-serif);
@@ -148,12 +138,7 @@
       letter-spacing: 0.02em;
     }
 
-    .header-right {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: flex-end;
-    }
+    .header-right { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
 
     .date-badge {
       display: flex;
@@ -187,12 +172,7 @@
       letter-spacing: 0.03em;
     }
 
-    .data-controls {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-    }
+    .data-controls { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 
     .btn-mini {
       padding: 5px 10px;
@@ -206,34 +186,16 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
-    .btn-mini:hover {
-      background: var(--amber-soft);
-      border-color: var(--gold-soft);
-    }
-
-    .btn-mini:active {
-      transform: translateY(1px);
-    }
+    .btn-mini:hover { background: var(--amber-soft); border-color: var(--gold-soft); }
+    .btn-mini:active { transform: translateY(1px); }
 
     /* LAYOUT */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 380px;
-      gap: 24px;
-    }
+    .main-grid { display: grid; grid-template-columns: 1fr 380px; gap: 24px; }
 
     @media (max-width: 960px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .header-right {
-        align-items: flex-start;
-      }
+      .main-grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; align-items: flex-start; }
+      .header-right { align-items: flex-start; }
     }
 
     /* CARDS */
@@ -257,13 +219,7 @@
       background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
     }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
 
     .card-title {
       font-family: var(--font-serif);
@@ -273,12 +229,7 @@
       letter-spacing: 0.03em;
     }
 
-    .card-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      font-weight: 300;
-    }
+    .card-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; font-weight: 300; }
 
     .tag {
       padding: 4px 12px;
@@ -312,24 +263,11 @@
       transition: background 0.2s ease;
     }
 
-    .habit-item:hover {
-      background: var(--card-hover);
-    }
+    .habit-item:hover { background: var(--card-hover); }
 
-    .habit-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      min-width: 0;
-    }
+    .habit-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
 
-    .habit-checkbox {
-      position: relative;
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-    }
+    .habit-checkbox { position: relative; width: 22px; height: 22px; flex-shrink: 0; }
 
     .habit-checkbox input {
       position: absolute;
@@ -370,15 +308,9 @@
       box-shadow: 0 0 8px var(--forest-glow);
     }
 
-    .habit-checkbox input:disabled + .habit-checkbox-visual {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .habit-checkbox input:disabled + .habit-checkbox-visual { opacity: 0.5; cursor: not-allowed; }
 
-    .habit-text {
-      flex: 1;
-      min-width: 0;
-    }
+    .habit-text { flex: 1; min-width: 0; }
 
     .habit-input {
       width: 100%;
@@ -393,19 +325,9 @@
       transition: border-color 0.2s ease;
     }
 
-    .habit-input:focus {
-      border-bottom-color: var(--gold-soft);
-    }
-
-    .habit-input:disabled {
-      color: var(--text-secondary);
-      cursor: not-allowed;
-    }
-
-    .habit-input::placeholder {
-      color: var(--text-faint);
-      font-style: italic;
-    }
+    .habit-input:focus { border-bottom-color: var(--gold-soft); }
+    .habit-input:disabled { color: var(--text-secondary); cursor: not-allowed; }
+    .habit-input::placeholder { color: var(--text-faint); font-style: italic; }
 
     .habit-remove {
       width: 24px;
@@ -422,19 +344,10 @@
       opacity: 0;
     }
 
-    .habit-item:hover .habit-remove {
-      opacity: 1;
-    }
+    .habit-item:hover .habit-remove { opacity: 1; }
 
-    .habit-remove:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .habit-remove:disabled {
-      opacity: 0 !important;
-      cursor: not-allowed;
-    }
+    .habit-remove:hover { background: var(--danger-soft); color: var(--danger); }
+    .habit-remove:disabled { opacity: 0 !important; cursor: not-allowed; }
 
     .add-habit-btn {
       display: flex;
@@ -458,23 +371,10 @@
       background: var(--gold-dim);
     }
 
-    .habits-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 12px;
-    }
+    .habits-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
 
-    .habit-progress {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .habit-progress strong {
-      color: var(--forest-glow);
-      font-weight: 500;
-    }
+    .habit-progress { font-size: 0.85rem; color: var(--text-secondary); }
+    .habit-progress strong { color: var(--forest-glow); font-weight: 500; }
 
     .btn {
       padding: 10px 20px;
@@ -501,9 +401,7 @@
       box-shadow: 0 8px 24px rgba(74, 124, 86, 0.3);
     }
 
-    .btn-primary:active {
-      transform: translateY(0);
-    }
+    .btn-primary:active { transform: translateY(0); }
 
     /* HABIT GRAPH */
     .graph-section {
@@ -514,12 +412,7 @@
       padding: 16px;
     }
 
-    .graph-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
+    .graph-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 
     .graph-title {
       font-size: 0.75rem;
@@ -529,13 +422,7 @@
       color: var(--text-muted);
     }
 
-    .graph-legend {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.7rem;
-      color: var(--text-secondary);
-    }
+    .graph-legend { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--text-secondary); }
 
     .legend-dot {
       width: 8px;
@@ -554,10 +441,7 @@
       overflow: hidden;
     }
 
-    #consistencyChart {
-      width: 100%;
-      height: 100%;
-    }
+    #consistencyChart { width: 100%; height: 100%; }
 
     .graph-empty {
       position: absolute;
@@ -571,9 +455,7 @@
     }
 
     /* MEMORABLE MOMENTS */
-    .moments-section {
-      margin-top: 20px;
-    }
+    .moments-section { margin-top: 20px; }
 
     .section-label {
       font-size: 0.7rem;
@@ -584,11 +466,7 @@
       margin-bottom: 8px;
     }
 
-    .moments-input-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-    }
+    .moments-input-row { display: flex; gap: 10px; margin-top: 8px; }
 
     .moments-input {
       flex: 1;
@@ -603,18 +481,10 @@
       transition: border-color 0.2s ease;
     }
 
-    .moments-input:focus {
-      border-color: var(--gold-soft);
-    }
+    .moments-input:focus { border-color: var(--gold-soft); }
 
-    .moments-input::placeholder {
-      color: var(--text-faint);
-      font-style: italic;
-    }
-
-    .btn-save-moment {
-      padding: 10px 16px;
-    }
+    .moments-input::placeholder { color: var(--text-faint); font-style: italic; }
+    .btn-save-moment { padding: 10px 16px; }
 
     .moments-list {
       margin-top: 12px;
@@ -636,19 +506,8 @@
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     }
 
-    .moment-text {
-      flex: 1;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-
-    .moment-date {
-      font-size: 0.7rem;
-      color: var(--text-faint);
-      white-space: nowrap;
-      font-weight: 500;
-    }
+    .moment-text { flex: 1; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+    .moment-date { font-size: 0.7rem; color: var(--text-faint); white-space: nowrap; font-weight: 500; }
 
     /* METRICS SECTION */
     .metrics-section {
@@ -667,16 +526,10 @@
     }
 
     @media (max-width: 720px) {
-      .metrics-input-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .metrics-input-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .metrics-input-block {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .metrics-input-block { display: flex; flex-direction: column; gap: 4px; }
 
     .metrics-label {
       font-size: 0.72rem;
@@ -696,38 +549,19 @@
       font-family: var(--font-sans);
     }
 
-    .metrics-input:focus {
-      border-color: var(--border-forest);
-    }
+    .metrics-input:focus { border-color: var(--border-forest); }
 
-    .metrics-note {
-      font-size: 0.7rem;
-      color: var(--text-faint);
-      margin-bottom: 8px;
-    }
+    .metrics-note { font-size: 0.7rem; color: var(--text-faint); margin-bottom: 8px; }
 
-    .metrics-save-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 10px;
-    }
+    .metrics-save-row { display: flex; justify-content: flex-end; margin-bottom: 10px; }
 
-    .metrics-graphs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .metrics-graphs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 
     @media (max-width: 960px) {
-      .metrics-graphs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .metrics-graphs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 720px) {
-      .metrics-graphs {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .metrics-graphs { grid-template-columns: minmax(0, 1fr); }
     }
 
     .metric-card {
@@ -754,10 +588,7 @@
       overflow: hidden;
     }
 
-    .metric-canvas {
-      width: 100%;
-      height: 100%;
-    }
+    .metric-canvas { width: 100%; height: 100%; }
 
     .metric-empty {
       position: absolute;
@@ -771,23 +602,11 @@
     }
 
     /* JOURNAL SECTION */
-    .journal-section {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .journal-section { display: flex; flex-direction: column; gap: 16px; }
 
-    .gratitude-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .gratitude-list { display: flex; flex-direction: column; gap: 10px; }
 
-    .gratitude-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .gratitude-item { display: flex; align-items: center; gap: 10px; }
 
     .gratitude-num {
       width: 24px;
@@ -817,14 +636,9 @@
       transition: border-color 0.2s ease;
     }
 
-    .gratitude-input:focus {
-      border-color: var(--gold-soft);
-    }
+    .gratitude-input:focus { border-color: var(--gold-soft); }
 
-    .gratitude-input::placeholder {
-      color: var(--text-faint);
-      font-style: italic;
-    }
+    .gratitude-input::placeholder { color: var(--text-faint); font-style: italic; }
 
     .journal-textarea {
       width: 100%;
@@ -843,14 +657,9 @@
       transition: border-color 0.2s ease;
     }
 
-    .journal-textarea:focus {
-      border-color: var(--gold-soft);
-    }
+    .journal-textarea:focus { border-color: var(--gold-soft); }
 
-    .journal-textarea::placeholder {
-      color: var(--text-faint);
-      font-style: italic;
-    }
+    .journal-textarea::placeholder { color: var(--text-faint); font-style: italic; }
 
     .journal-footer {
       display: flex;
@@ -869,9 +678,7 @@
       gap: 6px;
     }
 
-    .save-indicator.saved {
-      color: var(--forest-light);
-    }
+    .save-indicator.saved { color: var(--forest-light); }
 
     .btn-secondary {
       background: var(--gold-dim);
@@ -879,40 +686,195 @@
       border: 1px solid var(--border-medium);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover { background: var(--amber-soft); border-color: var(--gold-soft); }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--amber-soft); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+    /* UTILITIES */
+    .icon-sm { width: 16px; height: 16px; }
+
+    /* ====== THEME POLISH (dark academia) ====== */
+    :root{
+      --mist: rgba(244, 237, 225, 0.035);
+      --vellum: rgba(244, 237, 225, 0.06);
+      --inkline: rgba(201, 162, 39, 0.10);
+      --focus-ring: 0 0 0 3px rgba(201, 162, 39, 0.18);
+    }
+
+    .page-bg::before{
+      content:"";
+      position:absolute;
+      inset:-20%;
+      background:
+        radial-gradient(60% 40% at 20% 15%, var(--mist) 0%, transparent 60%),
+        radial-gradient(60% 40% at 80% 85%, rgba(107,158,115,0.05) 0%, transparent 60%),
+        radial-gradient(35% 25% at 55% 45%, rgba(201,162,39,0.04) 0%, transparent 70%);
+      filter: blur(0.2px);
+      opacity: 1;
+      pointer-events:none;
+    }
+
+    .card{ border-color: rgba(166, 124, 61, 0.16); }
+
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(120% 90% at 30% 0%, rgba(201,162,39,0.05) 0%, transparent 55%),
+        radial-gradient(90% 70% at 80% 100%, rgba(74,124,86,0.06) 0%, transparent 55%);
+      pointer-events:none;
+      opacity:0.9;
+    }
+
+    .btn-mini, .btn, input, textarea{ outline: none; }
+
+    .btn-mini:focus-visible,
+    .btn:focus-visible,
+    .habit-input:focus-visible,
+    .moments-input:focus-visible,
+    .metrics-input:focus-visible,
+    .gratitude-input:focus-visible,
+    .journal-textarea:focus-visible{
+      box-shadow: var(--focus-ring);
+      border-color: rgba(201, 162, 39, 0.45) !important;
+    }
+
+    .graph-canvas-container,
+    .metric-graph-container{
+      border: 1px solid rgba(166, 124, 61, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(74,124,86,0.06);
+    }
+
+    /* ====== AXIS SETTINGS PANEL ====== */
+    .axis-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      margin: 8px 0 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, rgba(201,162,39,0.06), rgba(74,124,86,0.04));
+      border-radius: var(--radius-lg);
+    }
+
+    .axis-row-left{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      min-width:0;
+    }
+
+    .axis-title{
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .axis-sub{
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .axis-btn{
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-medium);
+      background: var(--gold-dim);
+      color: var(--gold-soft);
+      cursor:pointer;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.15s ease;
+    }
+
+    .axis-btn:hover{
       background: var(--amber-soft);
       border-color: var(--gold-soft);
     }
 
-    /* SCROLLBAR */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .axis-panel{
+      display:none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: rgba(17, 22, 18, 0.75);
     }
 
-    ::-webkit-scrollbar-track {
-      background: transparent;
+    .axis-panel.show{ display:block; }
+
+    .axis-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
     }
 
-    ::-webkit-scrollbar-thumb {
-      background: var(--amber-soft);
-      border-radius: 3px;
+    @media (max-width: 720px){
+      .axis-grid{ grid-template-columns: minmax(0,1fr); }
     }
 
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--gold-dim);
+    .axis-block{
+      border: 1px solid rgba(166,124,61,0.12);
+      background: rgba(6, 8, 7, 0.55);
+      border-radius: var(--radius-md);
+      padding: 10px;
     }
 
-    /* UTILITIES */
-    .icon-sm {
-      width: 16px;
-      height: 16px;
+    .axis-block h4{
+      font-family: var(--font-serif);
+      font-size: 1.0rem;
+      font-weight: 600;
+      color: var(--parchment);
+      margin-bottom: 8px;
+    }
+
+    .axis-fields{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .axis-fields label{
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .axis-fields input{
+      width:100%;
+      margin-top: 4px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+
+    .axis-actions{
+      display:flex;
+      justify-content:flex-end;
+      gap: 8px;
+      margin-top: 10px;
     }
   </style>
 </head>
+
 <body>
   <div class="page-bg"></div>
-  
+
   <div class="app-container">
     <header>
       <div class="brand">
@@ -944,9 +906,7 @@
             <span class="tag">Rituals</span>
           </div>
 
-          <div class="habits-container" id="habitsContainer">
-            <!-- Habits rendered by JS -->
-          </div>
+          <div class="habits-container" id="habitsContainer"></div>
 
           <button class="add-habit-btn" id="addHabitBtn">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -986,15 +946,74 @@
               <input type="text" class="moments-input" id="momentInput" placeholder="A sentence you'll be glad you wrote down..." maxlength="200">
               <button class="btn btn-primary btn-save-moment" id="saveMomentBtn">Save</button>
             </div>
-            <div class="moments-list" id="momentsList">
-              <!-- Moments rendered by JS -->
-            </div>
+            <div class="moments-list" id="momentsList"></div>
           </div>
 
           <!-- METRICS -->
           <div class="metrics-section">
             <div class="section-label">Body Metrics</div>
             <p class="metrics-note">Track steps, sleep, and weight. Each graph shows the last 30 days separately.</p>
+
+            <!-- Fixed Axis Summary + Settings -->
+            <div class="axis-row">
+              <div class="axis-row-left">
+                <div class="axis-title">Fixed Y-Axis</div>
+                <div class="axis-sub" id="axisSummary">Steps 0–20000 · Sleep 0–12 · Weight 40–140</div>
+              </div>
+              <button class="axis-btn" id="toggleAxisBtn" type="button">Axis settings</button>
+            </div>
+
+            <div class="axis-panel" id="axisPanel">
+              <div class="axis-grid">
+                <div class="axis-block">
+                  <h4>Steps</h4>
+                  <div class="axis-fields">
+                    <div>
+                      <label>Min</label>
+                      <input type="number" id="axisStepsMin" min="0" step="100" value="0">
+                    </div>
+                    <div>
+                      <label>Max</label>
+                      <input type="number" id="axisStepsMax" min="0" step="100" value="20000">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="axis-block">
+                  <h4>Sleep (hours)</h4>
+                  <div class="axis-fields">
+                    <div>
+                      <label>Min</label>
+                      <input type="number" id="axisSleepMin" min="0" step="0.5" value="0">
+                    </div>
+                    <div>
+                      <label>Max</label>
+                      <input type="number" id="axisSleepMax" min="0" step="0.5" value="12">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="axis-block">
+                  <h4>Weight (kg)</h4>
+                  <div class="axis-fields">
+                    <div>
+                      <label>Min</label>
+                      <input type="number" id="axisWeightMin" min="0" step="1" value="40">
+                    </div>
+                    <div>
+                      <label>Max</label>
+                      <input type="number" id="axisWeightMax" min="0" step="1" value="140">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="axis-actions">
+                <button class="btn btn-secondary" id="resetAxisBtn" type="button">Reset</button>
+                <button class="btn btn-primary" id="saveAxisBtn" type="button">Save</button>
+              </div>
+            </div>
+
             <div class="metrics-input-row">
               <div class="metrics-input-block">
                 <div class="metrics-label">Steps</div>
@@ -1009,9 +1028,11 @@
                 <input type="number" min="0" step="0.1" id="weightInput" class="metrics-input" placeholder="e.g. 72.4">
               </div>
             </div>
+
             <div class="metrics-save-row">
               <button class="btn btn-primary" id="saveMetricsBtn">Save Metrics</button>
             </div>
+
             <div class="metrics-graphs">
               <div class="metric-card">
                 <div class="metric-header">Steps</div>
@@ -1123,7 +1144,8 @@
       habitLog: 'forest_habit_log',
       moments: 'forest_moments',
       journal: 'forest_journal',
-      metrics: 'forest_metrics'
+      metrics: 'forest_metrics',
+      metricAxis: 'forest_metric_axis'
     };
 
     function loadFromStorage(key, defaultVal) {
@@ -1152,10 +1174,10 @@
       'In bed on time'
     ]);
 
-    // habitLog: { "2025-01-15": { completed: [0, 2, 3], total: 5 }, ... }
+    // habitLog: { "YYYY-MM-DD": { completed: [0,2], total: 5 }, ... }
     let habitLog = loadFromStorage(STORAGE_KEYS.habitLog, {});
 
-    // moments: [{ text: "...", date: "2025-01-15" }, ...]
+    // moments: [{ text: "...", date: "YYYY-MM-DD" }, ...]
     let moments = loadFromStorage(STORAGE_KEYS.moments, []);
 
     // journal: { gratitude: ["", "", ""], body: "" }
@@ -1166,6 +1188,31 @@
 
     // metrics: { dateKey: { steps: number|null, sleep: number|null, weight: number|null } }
     let metrics = loadFromStorage(STORAGE_KEYS.metrics, {});
+
+    // Axis defaults + user overrides
+    const DEFAULT_AXIS = {
+      steps: { min: 0, max: 20000, decimals: 0 },
+      sleep: { min: 0, max: 12, decimals: 1 },
+      weight: { min: 40, max: 140, decimals: 1 }
+    };
+
+    let metricAxis = loadFromStorage(STORAGE_KEYS.metricAxis, DEFAULT_AXIS);
+
+    function clampAxis(axis) {
+      const out = JSON.parse(JSON.stringify(DEFAULT_AXIS));
+      ['steps','sleep','weight'].forEach(k => {
+        const a = axis?.[k];
+        const min = Number(a?.min);
+        const max = Number(a?.max);
+        out[k].min = Number.isFinite(min) ? min : DEFAULT_AXIS[k].min;
+        out[k].max = Number.isFinite(max) ? max : DEFAULT_AXIS[k].max;
+        out[k].decimals = DEFAULT_AXIS[k].decimals;
+        if (out[k].max <= out[k].min) out[k] = { ...DEFAULT_AXIS[k] };
+      });
+      return out;
+    }
+
+    metricAxis = clampAxis(metricAxis);
 
     // Track today's checks in memory
     let todayChecked = new Set();
@@ -1178,6 +1225,7 @@
       renderMoments();
       loadJournal();
       renderMetricsInputs();
+      renderAxisInputs();
       initChart();
       drawAllMetricGraphs();
       bindEvents();
@@ -1190,7 +1238,7 @@
     function loadTodayState() {
       const todayKey = getTodayKey();
       const todayLog = habitLog[todayKey];
-      
+
       if (todayLog && todayLog.completed) {
         todayChecked = new Set(todayLog.completed);
       } else {
@@ -1243,14 +1291,10 @@
     }
 
     function handleHabitCheck(index, checked) {
-      if (checked) {
-        todayChecked.add(index);
-      } else {
-        todayChecked.delete(index);
-      }
+      if (checked) todayChecked.add(index);
+      else todayChecked.delete(index);
+
       updateProgress();
-      
-      // Auto-save today's progress
       saveTodayProgress();
     }
 
@@ -1261,17 +1305,16 @@
 
     function handleHabitRemove(index) {
       if (habits.length <= 1) return;
-      
+
       habits.splice(index, 1);
-      
-      // Update todayChecked indices
+
       const newChecked = new Set();
       todayChecked.forEach(i => {
         if (i < index) newChecked.add(i);
         else if (i > index) newChecked.add(i - 1);
       });
       todayChecked = newChecked;
-      
+
       saveToStorage(STORAGE_KEYS.habits, habits);
       saveTodayProgress();
       renderHabits();
@@ -1282,8 +1325,7 @@
       habits.push('New habit');
       saveToStorage(STORAGE_KEYS.habits, habits);
       renderHabits();
-      
-      // Focus the new input
+
       const inputs = $$('.habit-input');
       const lastInput = inputs[inputs.length - 1];
       if (lastInput) {
@@ -1311,7 +1353,7 @@
       const indicator = $('#saveIndicator');
       indicator.classList.add('saved');
       indicator.querySelector('span').textContent = 'Saved!';
-      
+
       setTimeout(() => {
         indicator.classList.remove('saved');
         indicator.querySelector('span').textContent = 'Auto-saved locally';
@@ -1327,6 +1369,7 @@
 
       resizeChart();
       drawChart();
+
       window.addEventListener('resize', () => {
         resizeChart();
         drawChart();
@@ -1338,12 +1381,12 @@
       const container = chartCanvas.parentElement;
       const rect = container.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      
+
       chartCanvas.width = rect.width * dpr;
       chartCanvas.height = rect.height * dpr;
       chartCanvas.style.width = rect.width + 'px';
       chartCanvas.style.height = rect.height + 'px';
-      
+
       chartCtx = chartCanvas.getContext('2d');
       chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
@@ -1351,26 +1394,26 @@
     function getChartData() {
       const data = [];
       const today = new Date();
-      
+
       for (let i = 29; i >= 0; i--) {
         const date = new Date(today);
         date.setDate(date.getDate() - i);
         const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-        
+
         const log = habitLog[key];
         let percentage = 0;
-        
+
         if (log && log.total > 0) {
           percentage = (log.completed.length / log.total) * 100;
         }
-        
+
         data.push({
           date: key,
           percentage,
           hasData: !!log
         });
       }
-      
+
       return data;
     }
 
@@ -1382,10 +1425,8 @@
       const w = rect.width;
       const h = rect.height;
 
-      // Clear
       chartCtx.clearRect(0, 0, w, h);
 
-      // Background
       const bgGradient = chartCtx.createLinearGradient(0, 0, 0, h);
       bgGradient.addColorStop(0, '#0a0d0b');
       bgGradient.addColorStop(1, '#060807');
@@ -1395,7 +1436,6 @@
       const data = getChartData();
       const hasAnyData = data.some(d => d.hasData);
 
-      // Show/hide empty message
       $('#graphEmpty').style.display = hasAnyData ? 'none' : 'flex';
       if (!hasAnyData) return;
 
@@ -1403,7 +1443,6 @@
       const chartW = w - padding.left - padding.right;
       const chartH = h - padding.top - padding.bottom;
 
-      // Y-axis labels and grid
       const yLevels = [0, 50, 100];
       chartCtx.font = '10px Inter, system-ui, sans-serif';
       chartCtx.textAlign = 'right';
@@ -1411,8 +1450,7 @@
 
       yLevels.forEach(level => {
         const y = padding.top + chartH * (1 - level / 100);
-        
-        // Grid line
+
         chartCtx.strokeStyle = 'rgba(74, 124, 86, 0.15)';
         chartCtx.lineWidth = 1;
         chartCtx.setLineDash([4, 4]);
@@ -1422,17 +1460,15 @@
         chartCtx.stroke();
         chartCtx.setLineDash([]);
 
-        // Label
         chartCtx.fillStyle = '#5c5043';
         chartCtx.fillText(level + '%', padding.left - 8, y);
       });
 
-      // X-axis dates
       chartCtx.textAlign = 'center';
       chartCtx.textBaseline = 'top';
-      
+
       const step = chartW / (data.length - 1);
-      const labelInterval = Math.ceil(data.length / 6); // Show ~6 labels
+      const labelInterval = Math.ceil(data.length / 6);
 
       data.forEach((d, i) => {
         if (i % labelInterval === 0 || i === data.length - 1) {
@@ -1442,15 +1478,12 @@
         }
       });
 
-      // Build points
       const points = data.map((d, i) => ({
         x: padding.left + i * step,
         y: padding.top + chartH * (1 - d.percentage / 100),
-        hasData: d.hasData,
-        percentage: d.percentage
+        hasData: d.hasData
       }));
 
-      // Area fill
       chartCtx.beginPath();
       chartCtx.moveTo(points[0].x, padding.top + chartH);
       points.forEach(p => chartCtx.lineTo(p.x, p.y));
@@ -1463,7 +1496,6 @@
       chartCtx.fillStyle = areaGradient;
       chartCtx.fill();
 
-      // Line
       chartCtx.beginPath();
       points.forEach((p, i) => {
         if (i === 0) chartCtx.moveTo(p.x, p.y);
@@ -1475,21 +1507,18 @@
       chartCtx.lineJoin = 'round';
       chartCtx.stroke();
 
-      // Dots
       points.forEach(p => {
-        if (p.hasData) {
-          // Glow
-          chartCtx.beginPath();
-          chartCtx.arc(p.x, p.y, 6, 0, Math.PI * 2);
-          chartCtx.fillStyle = 'rgba(107, 158, 115, 0.3)';
-          chartCtx.fill();
+        if (!p.hasData) return;
 
-          // Dot
-          chartCtx.beginPath();
-          chartCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-          chartCtx.fillStyle = '#9ec49b';
-          chartCtx.fill();
-        }
+        chartCtx.beginPath();
+        chartCtx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        chartCtx.fillStyle = 'rgba(107, 158, 115, 0.3)';
+        chartCtx.fill();
+
+        chartCtx.beginPath();
+        chartCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        chartCtx.fillStyle = '#9ec49b';
+        chartCtx.fill();
       });
     }
 
@@ -1525,7 +1554,6 @@
       }
 
       if (Object.keys(entry).length === 0) {
-        // if all cleared, remove this day
         delete metrics[todayKey];
       } else {
         metrics[todayKey] = entry;
@@ -1545,15 +1573,57 @@
         const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
         const m = metrics[key];
-        const val = m && typeof m[metricKey] === 'number' ? m[metricKey] : 0;
         const hasData = m && typeof m[metricKey] === 'number';
+        const val = hasData ? m[metricKey] : 0;
+
         series.push({ date: key, value: val, hasData, dateObj: date });
       }
 
       return series;
     }
 
-    function drawMetricGraph(canvasId, emptyId, metricKey, colorMain, colorArea, decimals) {
+    // Axis panel helpers
+    function updateAxisSummary() {
+      const s = metricAxis;
+      $('#axisSummary').textContent =
+        `Steps ${s.steps.min}–${s.steps.max} · Sleep ${s.sleep.min}–${s.sleep.max} · Weight ${s.weight.min}–${s.weight.max}`;
+    }
+
+    function renderAxisInputs() {
+      $('#axisStepsMin').value = metricAxis.steps.min;
+      $('#axisStepsMax').value = metricAxis.steps.max;
+      $('#axisSleepMin').value = metricAxis.sleep.min;
+      $('#axisSleepMax').value = metricAxis.sleep.max;
+      $('#axisWeightMin').value = metricAxis.weight.min;
+      $('#axisWeightMax').value = metricAxis.weight.max;
+      updateAxisSummary();
+    }
+
+    function toggleAxisPanel() {
+      $('#axisPanel').classList.toggle('show');
+    }
+
+    function saveAxisFromInputs() {
+      const next = {
+        steps: { min: Number($('#axisStepsMin').value), max: Number($('#axisStepsMax').value) },
+        sleep: { min: Number($('#axisSleepMin').value), max: Number($('#axisSleepMax').value) },
+        weight: { min: Number($('#axisWeightMin').value), max: Number($('#axisWeightMax').value) }
+      };
+      metricAxis = clampAxis(next);
+      saveToStorage(STORAGE_KEYS.metricAxis, metricAxis);
+      renderAxisInputs();
+      drawAllMetricGraphs();
+    }
+
+    function resetAxis() {
+      metricAxis = JSON.parse(JSON.stringify(DEFAULT_AXIS));
+      saveToStorage(STORAGE_KEYS.metricAxis, metricAxis);
+      renderAxisInputs();
+      drawAllMetricGraphs();
+    }
+
+    // Fixed-axis + gap-aware metric graph
+    function drawMetricGraph(canvasId, emptyId, metricKey, style) {
       const canvas = document.getElementById(canvasId);
       const empty = document.getElementById(emptyId);
       if (!canvas || !empty) return;
@@ -1580,47 +1650,29 @@
       const hasData = nonZero.length > 0;
 
       empty.style.display = hasData ? 'none' : 'flex';
-      if (!hasData) {
-        // Background
-        const bg = ctx.createLinearGradient(0, 0, 0, h);
-        bg.addColorStop(0, '#050706');
-        bg.addColorStop(1, '#020303');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, h);
-        return;
-      }
 
-      const padding = { top: 16, right: 8, bottom: 26, left: 34 };
-      const chartW = w - padding.left - padding.right;
-      const chartH = h - padding.top - padding.bottom;
-
-      let minVal = Math.min(...nonZero.map(s => s.value));
-      let maxVal = Math.max(...nonZero.map(s => s.value));
-
-      if (minVal === maxVal) {
-        if (minVal === 0) {
-          maxVal = 1;
-        } else {
-          minVal = 0;
-        }
-      }
-
-      const range = maxVal - minVal || 1;
-
-      // background
       const bgGradient = ctx.createLinearGradient(0, 0, 0, h);
       bgGradient.addColorStop(0, '#050706');
       bgGradient.addColorStop(1, '#020303');
       ctx.fillStyle = bgGradient;
       ctx.fillRect(0, 0, w, h);
 
-      // grid + y labels (0, mid, max)
+      if (!hasData) return;
+
+      const padding = { top: 16, right: 8, bottom: 26, left: 34 };
+      const chartW = w - padding.left - padding.right;
+      const chartH = h - padding.top - padding.bottom;
+
+      const minVal = style.fixedMin;
+      const maxVal = style.fixedMax;
+      const range = (maxVal - minVal) || 1;
+
       const levels = [minVal, minVal + range / 2, maxVal];
       ctx.font = '9px Inter, system-ui, sans-serif';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
 
-      levels.forEach((level, idx) => {
+      levels.forEach(level => {
         const y = padding.top + chartH * (1 - (level - minVal) / range);
         ctx.strokeStyle = 'rgba(120, 120, 120, 0.16)';
         ctx.lineWidth = 1;
@@ -1631,12 +1683,10 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        const label = level.toFixed(decimals);
         ctx.fillStyle = '#5c5043';
-        ctx.fillText(label, padding.left - 4, y);
+        ctx.fillText(level.toFixed(style.decimals), padding.left - 4, y);
       });
 
-      // x labels
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       const step = chartW / (series.length - 1);
@@ -1652,37 +1702,48 @@
 
       const points = series.map((s, i) => {
         const x = padding.left + i * step;
-        const y = padding.top + chartH * (1 - (s.value - minVal) / range);
-        return { x, y, hasData: s.hasData };
+        const v = s.value;
+        const clamped = Math.max(minVal, Math.min(maxVal, v));
+        const y = padding.top + chartH * (1 - (clamped - minVal) / range);
+        return { x, y, hasData: s.hasData, over: v > maxVal, under: v < minVal };
       });
 
-      // area
-      ctx.beginPath();
-      ctx.moveTo(points[0].x, padding.top + chartH);
-      points.forEach(p => ctx.lineTo(p.x, p.y));
-      ctx.lineTo(points[points.length - 1].x, padding.top + chartH);
-      ctx.closePath();
-      const areaGradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartH);
-      areaGradient.addColorStop(0, colorArea);
-      areaGradient.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = areaGradient;
-      ctx.fill();
+      const segments = [];
+      let current = [];
+      for (const p of points) {
+        if (p.hasData) current.push(p);
+        else {
+          if (current.length) segments.push(current);
+          current = [];
+        }
+      }
+      if (current.length) segments.push(current);
 
-      // line
-      ctx.beginPath();
-      points.forEach((p, i) => {
-        if (i === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
+      segments.forEach(seg => {
+        ctx.beginPath();
+        ctx.moveTo(seg[0].x, padding.top + chartH);
+        seg.forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.lineTo(seg[seg.length - 1].x, padding.top + chartH);
+        ctx.closePath();
+
+        const areaGradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartH);
+        areaGradient.addColorStop(0, style.colorArea);
+        areaGradient.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = areaGradient;
+        ctx.fill();
+
+        ctx.beginPath();
+        seg.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.strokeStyle = style.colorMain;
+        ctx.lineWidth = 1.6;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
       });
-      ctx.strokeStyle = colorMain;
-      ctx.lineWidth = 1.6;
-      ctx.lineJoin = 'round';
-      ctx.lineCap = 'round';
-      ctx.stroke();
 
-      // dots
       points.forEach(p => {
         if (!p.hasData) return;
+
         ctx.beginPath();
         ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(255,255,255,0.07)';
@@ -1692,13 +1753,44 @@
         ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
         ctx.fillStyle = '#d8e8d5';
         ctx.fill();
+
+        if (p.over || p.under) {
+          ctx.beginPath();
+          const yy = p.over ? (padding.top + 6) : (padding.top + chartH - 6);
+          ctx.moveTo(p.x, yy - 3);
+          ctx.lineTo(p.x - 3, yy + 3);
+          ctx.lineTo(p.x + 3, yy + 3);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(201,162,39,0.65)';
+          ctx.fill();
+        }
       });
     }
 
     function drawAllMetricGraphs() {
-      drawMetricGraph('stepsChart', 'stepsEmpty', 'steps', '#88c28b', 'rgba(136,194,139,0.26)', 0);
-      drawMetricGraph('sleepChart', 'sleepEmpty', 'sleep', '#6ba4d8', 'rgba(107,164,216,0.26)', 1);
-      drawMetricGraph('weightChart', 'weightEmpty', 'weight', '#e1b574', 'rgba(225,181,116,0.26)', 1);
+      drawMetricGraph('stepsChart', 'stepsEmpty', 'steps', {
+        colorMain: '#88c28b',
+        colorArea: 'rgba(136,194,139,0.26)',
+        decimals: metricAxis.steps.decimals,
+        fixedMin: metricAxis.steps.min,
+        fixedMax: metricAxis.steps.max
+      });
+
+      drawMetricGraph('sleepChart', 'sleepEmpty', 'sleep', {
+        colorMain: '#6ba4d8',
+        colorArea: 'rgba(107,164,216,0.26)',
+        decimals: metricAxis.sleep.decimals,
+        fixedMin: metricAxis.sleep.min,
+        fixedMax: metricAxis.sleep.max
+      });
+
+      drawMetricGraph('weightChart', 'weightEmpty', 'weight', {
+        colorMain: '#e1b574',
+        colorArea: 'rgba(225,181,116,0.26)',
+        decimals: metricAxis.weight.decimals,
+        fixedMin: metricAxis.weight.min,
+        fixedMax: metricAxis.weight.max
+      });
     }
 
     // ============ MOMENTS ============
@@ -1722,11 +1814,7 @@
       const text = input.value.trim();
       if (!text) return;
 
-      moments.unshift({
-        text,
-        date: getTodayKey()
-      });
-
+      moments.unshift({ text, date: getTodayKey() });
       if (moments.length > 100) moments.pop();
 
       saveToStorage(STORAGE_KEYS.moments, moments);
@@ -1752,7 +1840,6 @@
       saveToStorage(STORAGE_KEYS.journal, journal);
     }
 
-    // Debounced save
     let saveTimeout;
     function debouncedSaveJournal() {
       clearTimeout(saveTimeout);
@@ -1763,7 +1850,7 @@
     async function handleExport() {
       const { jsPDF } = window.jspdf;
       const todayKey = getTodayKey();
-      
+
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -1774,8 +1861,7 @@
       const pageH = pdf.internal.pageSize.getHeight();
       const margin = 25;
       const contentW = pageW - margin * 2;
-      
-      // Colors
+
       const colors = {
         bg: [8, 10, 9],
         gold: [201, 162, 39],
@@ -1791,19 +1877,16 @@
       const setText = (c) => pdf.setTextColor(c[0], c[1], c[2]);
       const setDraw = (c) => pdf.setDrawColor(c[0], c[1], c[2]);
 
-      // Background
       setFill(colors.bg);
       pdf.rect(0, 0, pageW, pageH, 'F');
 
       let y = 30;
 
-      // Title
       setText(colors.parchment);
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(22);
       pdf.text('Journal Entry', margin, y);
 
-      // Date on same line, right aligned
       setText(colors.textSoft);
       pdf.setFont('helvetica', 'normal');
       pdf.setFontSize(11);
@@ -1811,14 +1894,12 @@
 
       y += 8;
 
-      // Subtle gold line
       setDraw(colors.goldDim);
       pdf.setLineWidth(0.4);
       pdf.line(margin, y, pageW - margin, y);
 
       y += 16;
 
-      // === GRATITUDE ===
       setText(colors.gold);
       pdf.setFont('helvetica', 'normal');
       pdf.setFontSize(9);
@@ -1835,7 +1916,6 @@
         }
       });
 
-      // If no gratitude entries
       if (!journal.gratitude.some(g => g && g.trim())) {
         setText(colors.textFaint);
         pdf.setFont('helvetica', 'italic');
@@ -1845,7 +1925,6 @@
 
       y += 10;
 
-      // === HABITS ===
       setText(colors.gold);
       pdf.setFont('helvetica', 'normal');
       pdf.setFontSize(9);
@@ -1859,8 +1938,7 @@
 
       habits.forEach((habit, i) => {
         const checked = todayChecked.has(i);
-        
-        // Simple checkbox
+
         if (checked) {
           setFill(colors.forest);
           pdf.rect(margin, y - 3.5, 4, 4, 'F');
@@ -1883,9 +1961,8 @@
 
       y += 14;
 
-      // === JOURNAL BODY ===
       const journalText = journal.body ? journal.body.trim() : '';
-      
+
       if (journalText) {
         setText(colors.gold);
         pdf.setFont('helvetica', 'normal');
@@ -1898,7 +1975,7 @@
         pdf.setFont('helvetica', 'normal');
 
         const lines = pdf.splitTextToSize(journalText, contentW);
-        
+
         lines.forEach(line => {
           if (y > pageH - 30) {
             pdf.addPage();
@@ -1915,9 +1992,8 @@
         y += 8;
       }
 
-      // === MEMORABLE MOMENTS ===
       const recentMoments = moments.filter(m => m.date === todayKey);
-      
+
       if (recentMoments.length > 0) {
         if (y > pageH - 50) {
           pdf.addPage();
@@ -1946,13 +2022,11 @@
         });
       }
 
-      // Footer - subtle
       setText(colors.textFaint);
       pdf.setFontSize(7);
       pdf.setFont('helvetica', 'normal');
       pdf.text('Forest Habit Ledger', pageW / 2, pageH - 12, { align: 'center' });
 
-      // Save
       pdf.save(`journal-${todayKey}.pdf`);
     }
 
@@ -1965,7 +2039,8 @@
         habitLog,
         moments,
         journal,
-        metrics
+        metrics,
+        metricAxis
       };
 
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -2006,17 +2081,23 @@
           }
           if (obj.metrics && typeof obj.metrics === 'object') metrics = obj.metrics;
 
+          if (obj.metricAxis && typeof obj.metricAxis === 'object') {
+            metricAxis = clampAxis(obj.metricAxis);
+          }
+
           saveToStorage(STORAGE_KEYS.habits, habits);
           saveToStorage(STORAGE_KEYS.habitLog, habitLog);
           saveToStorage(STORAGE_KEYS.moments, moments);
           saveToStorage(STORAGE_KEYS.journal, journal);
           saveToStorage(STORAGE_KEYS.metrics, metrics);
+          saveToStorage(STORAGE_KEYS.metricAxis, metricAxis);
 
           loadTodayState();
           renderHabits();
           renderMoments();
           loadJournal();
           renderMetricsInputs();
+          renderAxisInputs();
           drawChart();
           drawAllMetricGraphs();
 
@@ -2076,6 +2157,11 @@
       // Metrics
       $('#saveMetricsBtn').addEventListener('click', handleSaveMetrics);
 
+      // Axis settings
+      $('#toggleAxisBtn').addEventListener('click', toggleAxisPanel);
+      $('#saveAxisBtn').addEventListener('click', saveAxisFromInputs);
+      $('#resetAxisBtn').addEventListener('click', resetAxis);
+
       // Journal auto-save
       ['#gratitude1', '#gratitude2', '#gratitude3', '#journalBody'].forEach(sel => {
         $(sel).addEventListener('input', debouncedSaveJournal);
@@ -2095,4 +2181,3 @@
   </script>
 </body>
 </html>
-
